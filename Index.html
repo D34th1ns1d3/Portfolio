@@ -1,0 +1,556 @@
+</body>
+</html><!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Optional: Google font (clean, sporty) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#121212;
+      --bg2:#1b1b1b;
+      --panel: rgba(255,255,255,.06);
+      --panel2: rgba(255,255,255,.08);
+      --text:#f2f2f2;
+      --muted: rgba(242,242,242,.65);
+      --accent:#f3e7cf; /* your warm beige */
+      --stroke: rgba(255,255,255,.12);
+    }
+
+    html { scroll-behavior:smooth; }
+    body{
+      font-family: "Space Grotesk", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 20% -10%, rgba(243,231,207,.10), transparent 55%),
+                  radial-gradient(900px 600px at 80% 10%, rgba(255,255,255,.05), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+    }
+
+    /* Navbar */
+    .nav-blur{
+      background: rgba(10,10,10,.35);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--stroke);
+    }
+    .nav-link{
+      color: rgba(242,242,242,.75) !important;
+      text-transform: uppercase;
+      font-size:.82rem;
+      letter-spacing:.14em;
+    }
+    .nav-link:hover{ color: var(--text) !important; }
+
+    /* Hero */
+    .hero{
+      position: relative;
+      min-height: 72vh;
+      overflow: hidden;
+      border-bottom: 1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(0,0,0,.30), rgba(0,0,0,.70));
+    }
+    .hero::after{
+      content:"";
+      position:absolute; inset:0;
+      background: radial-gradient(700px 400px at 50% 30%, rgba(243,231,207,.10), transparent 60%);
+      pointer-events:none;
+    }
+
+    .hero-title{
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--accent);
+      line-height: .85;
+      text-transform: uppercase;
+      font-size: clamp(3rem, 10vw, 7.5rem);
+      text-shadow: 0 10px 40px rgba(0,0,0,.45);
+    }
+
+    .hero-portrait{
+      width: min(360px, 55vw);
+      border-radius: 28px;
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 20px 60px rgba(0,0,0,.55);
+      background: rgba(255,255,255,.03);
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-figure{
+      width: 260px;
+      height: 260px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.10);
+      box-shadow: 0 18px 50px rgba(0,0,0,.45);
+      object-fit: cover;
+      object-position: center 28%;
+      margin-left: 1.6rem;
+      flex-shrink: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));
+      transform: translateY(-6px) rotate(-2deg);
+    }
+
+    .kicker{
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-size:.78rem;
+      color: rgba(242,242,242,.70);
+    }
+
+    .avatar-img{ display:block; }
+
+    .avatar-wrap{
+      /* Responsive: schaal tussen 64px en 200px en behoud een juiste verhouding */
+      width: clamp(80px, 34vw, 216px);
+      aspect-ratio: 1/1;
+      border-radius: 999px; /* altijd rond */
+      overflow:hidden;
+      display:inline-block;
+      border: 1px solid rgba(255,255,255,.08);
+      box-shadow: 0 8px 28px rgba(0,0,0,.45);
+      background: rgba(0,0,0,.02);
+      flex: 0 0 auto; /* voorkom dat flex het uitrekt */
+    }
+
+    .avatar-inner{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      object-position: center center;
+      display:block;
+      transition: transform .15s ease;
+    }
+
+    /* Sections */
+    section{ padding: 80px 0; }
+    .section-title{
+      font-weight: 700;
+      font-size: clamp(1.8rem, 2.4vw, 2.6rem);
+      margin-bottom: .6rem;
+    }
+    .section-sub{
+      color: var(--muted);
+      max-width: 58ch;
+    }
+
+    /* Panels */
+    .panel{
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 12px;
+      padding: 60px;
+    }
+    .panel-inner{ padding: 28px; }
+
+    /* Skill tiles */
+    .tile{
+      position: relative;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.12);
+      overflow: hidden;
+      min-height: 140px;
+      background: rgba(255,255,255,.04);
+      transition: transform .25s ease, border-color .25s ease;
+    }
+    .tile:hover{
+      transform: translateY(-4px);
+      border-color: rgba(243,231,207,.40);
+    }
+    .tile-bg{
+      position:absolute; inset:0;
+      opacity:.28;
+      background-size: cover;
+      background-position: center;
+      filter: saturate(1.05) contrast(1.05);
+      transform: scale(1.04);
+    }
+    .tile-content{
+      position:relative;
+      padding: 18px;
+      display:flex;
+      align-items:flex-end;
+      height:100%;
+    }
+    .tile h5{
+      margin:0;
+      text-transform: uppercase;
+      letter-spacing:.10em;
+      font-size:.95rem;
+    }
+
+    /* Project */
+    .project-media{
+      border-radius: 18px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.12);
+      background:#000;
+    }
+    .badge-soft{
+      background: rgba(243,231,207,.12);
+      border: 1px solid rgba(243,231,207,.28);
+      color: var(--accent);
+      letter-spacing:.14em;
+      text-transform: uppercase;
+      font-size:.72rem;
+      padding:.5rem .7rem;
+      border-radius: 999px;
+    }
+
+    /* Buttons */
+    .btn-accent{
+      background: var(--accent);
+      color:#141414;
+      border: none;
+      border-radius: 999px;
+      padding: .8rem 1.1rem;
+      font-weight: 700;
+    }
+    .btn-outline-glass{
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.18);
+      color: var(--text);
+      padding:.8rem 1.1rem;
+    }
+    .btn-outline-glass:hover{ border-color: rgba(243,231,207,.40); }
+
+    /* Footer */
+    footer{
+      padding: 38px 0;
+      border-top: 1px solid var(--stroke);
+      color: rgba(242,242,242,.6);
+    }
+
+    /* Small tweaks */
+    .lead{ color: rgba(242,242,242,.78); }
+
+    /* PORTFOLIO CATEGORIES - COLORED */
+    .category {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      min-height: 300px;
+      display: flex;
+      align-items: flex-end;
+      transition: transform .3s ease, box-shadow .3s ease;
+      cursor: pointer;
+    }
+    
+    .category:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,.4);
+    }
+    
+    .category::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--category-color) 0%, rgba(0,0,0,.6) 100%);
+      z-index: 1;
+    }
+    
+    .category-inner {
+      position: relative;
+      z-index: 2;
+      padding: 40px;
+      width: 100%;
+    }
+    
+    .category-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: .5rem;
+      color: white;
+    }
+    
+    .category-meta {
+      font-size: .9rem;
+      color: rgba(255,255,255,.85);
+      margin: 0;
+    }
+    
+    /* Category Colors */
+    .category-audiovisueel { --category-color: rgba(177, 0, 0, .4); }
+    .category-grafisch { --category-color: rgba(0, 100, 200, .4); }
+    .category-animeren { --category-color: rgba(100, 0, 200, .4); }
+    .category-programmeren { --category-color: rgba(0, 150, 100, .4); }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg navbar-dark nav-blur sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-uppercase" href="#top" style="letter-spacing:.12em;">Maite</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div id="nav" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+          
+          
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="top" class="hero d-flex align-items-center">
+    <div class="container position-relative py-5">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <div class="kicker mb-3">Visual communication • Portfolio</div>
+          <h1 class="hero-title mb-3">PORTFOLIO</h1>
+          <p class="lead mb-4" style="max-width: 62ch;">
+            Stories in motion & design. A focused collection of audiovisual work, graphic projects,
+            animation experiments and creative coding. Built to feel sharp, calm, and fast.
+          </p>
+
+          
+
+          <div class="d-flex flex-wrap gap-2 mt-4">
+            <span class="badge-soft">Audiovisual</span>
+            <span class="badge-soft">Graphic</span>
+            <span class="badge-soft">Animation</span>
+            <span class="badge-soft">Programming</span>
+          </div>
+        </div>
+
+        <div class="col-lg-5 d-flex justify-content-lg-end justify-content-center">
+          <!-- Replace with your portrait -->
+          <img class="hero-portrait img-fluid" src="Img/me sjabloon.png" alt="Portrait">
+        </div>
+      </div>
+    </div>
+  </header>
+
+ <br>
+ <br>
+ <br>
+ <br>
+ <br>
+ <br>
+ <br>
+ <br>
+
+
+  <!-- ABOUT (WHO AM I) -->
+  <section id="about">
+    <div class="container">
+      <div class="text-center mb-4">
+        <div class="kicker">Who am I?</div>
+        <h2 class="section-title">Hi, I’m Maite</h2>
+        <p class="section-sub mx-auto">
+          A digital creative who likes crisp design, cinematic pacing and playful ideas.
+          I build visuals that feel premium and modern, with a little edge.
+        </p>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="panel">
+            <div class="panel-inner d-flex align-items-center gap-4 flex-column flex-md-row">
+                      <div class="avatar-wrap" aria-hidden="true">
+                        <img src="Img/anotherme.png" target="_blank" alt="Avatar" class="avatar-inner" >
+                      </div>
+              <div>
+                <div class="kicker mb-2">Digital creative</div>
+                <p class="mb-0" style="color:var(--muted);">
+                  I work across audiovisual projects, graphic design, animation and creative development.
+                  My goal is simple: make things that look clean, feel fast, and communicate clearly.
+                </p>
+              </div>
+              <div class="ms-md-auto d-flex gap-2">
+                <a class="btn btn-accent" href="Aboutme.html" target="_blank">about me</a>
+                <a class="btn btn-outline-glass" href="#portfolio">All categories</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+
+  <!-- PORTFOLIO CATEGORIES -->
+  <section id="portfolio">
+    <div class="container">
+      <h2 class="section-title">Mijn werk</h2>
+      <p class="section-sub">Verkennen wat ik maak</p>
+      
+      <div class="row g-4 mt-5">
+        <div class="col-lg-6">
+          <a href="#" class="category category-audiovisueel" data-category="audiovisueel" style="text-decoration:none;">
+            <div class="category-inner">
+              <h3 class="category-title">Audiovisueel</h3>
+              <p class="category-meta">Video • Motion • Sound Design</p>
+            </div>
+          </a>
+        </div>
+        
+        <div class="col-lg-6">
+          <a href="#" class="category category-grafisch" data-category="grafisch" style="text-decoration:none;">
+            <div class="category-inner">
+              <h3 class="category-title">Grafisch</h3>
+              <p class="category-meta">Design • Branding • Typography</p>
+            </div>
+          </a>
+        </div>
+        
+        <div class="col-lg-6">
+          <a href="#" class="category category-animeren" data-category="animeren" style="text-decoration:none;">
+            <div class="category-inner">
+              <h3 class="category-title">Animeren</h3>
+              <p class="category-meta">Animation • Rigging • Motion Graphics</p>
+            </div>
+          </a>
+        </div>
+        
+        <div class="col-lg-6">
+          <a href="#" class="category category-programmeren" data-category="programmeren" style="text-decoration:none;">
+            <div class="category-inner">
+              <h3 class="category-title">Programmeren</h3>
+              <p class="category-meta">Web • Code • Development</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DYNAMIC DETAIL SECTION -->
+  <section id="detail">
+    <div class="container">
+      <div class="panel">
+        <div id="detail-kicker" class="kicker mb-2"></div>
+        <h2 id="detail-title" class="section-title"></h2>
+        <p id="detail-desc"></p>
+        <div class="divider"></div>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="kicker mb-1">Role</div>
+            <div id="detail-role" class="fw-semibold"></div>
+          </div>
+          <div class="col-md-6">
+            <div class="kicker mb-1">Tools</div>
+            <div id="detail-tools" class="fw-semibold"></div>
+          </div>
+        </div>
+        <div class="text-end mt-4">
+          <a id="detail-cta" href="#" class="btn btn-accent">View case study</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+   
+
+  <footer>
+    <div class="container d-flex justify-content-between flex-wrap gap-2">
+      <div>© <span id="year"></span> Maite</div>
+      
+    </div>
+
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+  
+  <script>
+    const categoryData = {
+      audiovisueel: {
+        title: 'Video & Motion',
+        desc: 'Beschrijving audiovisueel project...',
+        role: 'Edit • Motion • Sound',
+        tools: 'Premiere • After Effects',
+        link: 'Audiovisueel.html',
+        color: 'rgba(177, 0, 0, 1)'
+      },
+      grafisch: {
+        title: 'Grafisch Design',
+        desc: 'Beschrijving grafisch project...',
+        role: 'Design • Branding • Typography',
+        tools: 'Figma • Adobe Creative Suite',
+        /* Replace the example URLs below with the websites you want to cycle through. */
+        link: [
+          grafisch1 = 'Grafisch.html',
+          
+        ],
+        color: 'rgba(0, 100, 200, 1)'
+      },
+      animeren: {
+        title: 'Motion & Animation',
+        desc: 'Beschrijving animeren project...',
+        role: 'Animation • Rigging • Motion Graphics',
+        tools: 'Blender • After Effects',
+        link: [animeren1 = 'Animeren.html'],
+        color: 'rgba(100, 0, 200, 1)'
+      },
+      programmeren: {
+        title: 'Web Development',
+        desc: 'Beschrijving programmeren project...',
+        role: 'Web • Code • Development',
+        tools: 'HTML • CSS • JavaScript',
+        link: [programmeren1 = 'Programmeren.html'],
+        color: 'rgba(0, 150, 100, 1)'
+      }
+    };
+
+    document.querySelectorAll('.category').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        const category = el.dataset.category;
+        const data = categoryData[category];
+        
+        document.getElementById('detail-kicker').textContent = category.charAt(0).toUpperCase() + category.slice(1);
+        document.getElementById('detail-kicker').style.color = data.color;
+        document.getElementById('detail-title').textContent = data.title;
+        document.getElementById('detail-desc').textContent = data.desc;
+        document.getElementById('detail-role').textContent = data.role;
+        document.getElementById('detail-tools').textContent = data.tools;
+
+        // Support either a single link (string) or an array of links for cycling
+        let href;
+        if (Array.isArray(data.link)) {
+          // initialize index on first click, then advance on subsequent clicks
+          if (data._idx === undefined) {
+            data._idx = 0;
+          } else {
+            data._idx = (data._idx + 1) % data.link.length;
+          }
+          href = data.link[data._idx];
+        } else {
+          href = data.link;
+        }
+
+        const cta = document.getElementById('detail-cta');
+        cta.href = href;
+        cta.target = '_blank'; // open external case studies in a new tab
+        cta.rel = 'noopener noreferrer';
+        
+        document.getElementById('detail').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+  
+ 
+
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Grafisch</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0c0c0f;
+      --panel: rgba(255,255,255,.04);
+      --stroke: rgba(255,255,255,.12);
+      --text:#f3f3f3;
+      --muted: rgba(243,243,243,.65);
+      --accent:#b10000;
+    }
+
+    html{ scroll-behavior:smooth; }
+    body{
+      font-family:"Space Grotesk", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1000px 520px at 15% -10%, rgba(177,0,0,.18), transparent 60%),
+        radial-gradient(900px 520px at 85% 0%, rgba(255,255,255,.06), transparent 55%),
+        var(--bg);
+    }
+
+    /* Navbar */
+    .nav-blur{
+      background: rgba(8,8,10,.55);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--stroke);
+    }
+    .nav-link{
+      color: rgba(243,243,243,.75) !important;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      font-size:.82rem;
+    }
+    .nav-link:hover{ color: var(--text) !important; }
+
+    /* Hero */
+    .hero{
+      position: relative;
+      overflow:hidden;
+      border-bottom: 1px solid var(--stroke);
+      min-height: 52vh;
+      display:flex;
+      align-items:flex-end;
+      padding: 88px 0 64px;
+
+      /* Placeholder hero look (vervang later door je echte image) */
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.10), rgba(0,0,0,.78)),
+        radial-gradient(1200px 520px at 30% 10%, rgba(255,255,255,.10), transparent 60%),
+        linear-gradient(135deg, rgba(0,120,255,.18), rgba(177,0,0,.14), rgba(0,0,0,.85));
+    }
+    .kicker{
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-size:.78rem;
+      color: rgba(243,243,243,.68);
+    }
+    .hero-title{
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      font-size: clamp(2.6rem, 6vw, 5.2rem);
+      line-height: .92;
+    }
+    .hero-sub{
+      color: var(--muted);
+      max-width: 70ch;
+    }
+
+    /* Pills */
+    .pill{
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.03);
+      color: rgba(243,243,243,.80);
+      padding: .45rem .7rem;
+      border-radius: 999px;
+      font-size: .82rem;
+      letter-spacing: .06em;
+      display:inline-flex;
+      align-items:center;
+      gap:.45rem;
+      white-space: nowrap;
+    }
+    .dot{
+      width:8px; height:8px; border-radius:999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(177,0,0,.12);
+      display:inline-block;
+    }
+
+    section{ padding: 64px 0; }
+
+    /* Big category blocks like your mock */
+    .big-block{
+      position: relative;
+      border-radius: 22px;
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      box-shadow: 0 22px 70px rgba(0,0,0,.45);
+      min-height: 240px;
+      transition: transform .25s ease, border-color .25s ease;
+    }
+    .big-block:hover{
+      transform: translateY(-6px);
+      border-color: rgba(177,0,0,.55);
+    }
+    .big-block::before{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        radial-gradient(1000px 420px at 50% 40%, rgba(177,0,0,.16), transparent 65%),
+        linear-gradient(180deg, rgba(0,0,0,.12), rgba(0,0,0,.62));
+      pointer-events:none;
+    }
+    .big-inner{
+      position:relative;
+      height:100%;
+      padding: 34px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap: 14px;
+    }
+
+    .block-title{
+      font-weight: 700;
+      letter-spacing:.08em;
+      text-transform: uppercase;
+      font-size: clamp(2.2rem, 4vw, 4.4rem);
+      color: rgba(177,0,0,.55);
+      line-height:.95;
+      margin:0;
+    }
+
+    .meta{
+      color: rgba(243,243,243,.62);
+      font-size: .92rem;
+    }
+
+    .tag{
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.03);
+      color: rgba(243,243,243,.80);
+      padding: .42rem .66rem;
+      border-radius: 999px;
+      font-size: .78rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .open-btn{
+      margin-left:auto;
+      width: 44px; height: 44px;
+      border-radius: 999px;
+      display:grid; place-items:center;
+      background: rgba(177,0,0,.12);
+      border: 1px solid rgba(177,0,0,.30);
+      color: rgba(243,243,243,.92);
+      font-weight: 700;
+      flex: 0 0 auto;
+    }
+
+    /* Gallery placeholders (kleurvakken) */
+    .grid-card{
+      border-radius: 18px;
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      box-shadow: 0 18px 55px rgba(0,0,0,.35);
+      transition: transform .25s ease, border-color .25s ease;
+    }
+    .grid-card:hover{
+      transform: translateY(-5px);
+      border-color: rgba(177,0,0,.50);
+    }
+
+    .preview{
+      height: 210px;
+      position: relative;
+    }
+    .preview::after{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(180deg, rgba(0,0,0,.06), rgba(0,0,0,.55));
+      pointer-events:none;
+    }
+
+    /* Different “design vibes” */
+    .m1{ background: linear-gradient(135deg, rgba(255,255,255,.14), rgba(0,0,0,.85)), radial-gradient(900px 380px at 20% 10%, rgba(255,0,120,.22), transparent 60%); }
+    .m2{ background: linear-gradient(135deg, rgba(255,255,255,.12), rgba(0,0,0,.86)), radial-gradient(900px 380px at 70% 10%, rgba(0,180,255,.22), transparent 60%); }
+    .m3{ background: linear-gradient(135deg, rgba(255,255,255,.10), rgba(0,0,0,.88)), radial-gradient(900px 380px at 50% 10%, rgba(255,210,0,.20), transparent 60%); }
+    .p1{ background: linear-gradient(135deg, rgba(255,255,255,.12), rgba(0,0,0,.86)), radial-gradient(900px 380px at 30% 10%, rgba(177,0,0,.22), transparent 60%); }
+    .p2{ background: linear-gradient(135deg, rgba(255,255,255,.12), rgba(0,0,0,.86)), radial-gradient(900px 380px at 70% 10%, rgba(0,210,160,.20), transparent 60%); }
+    .p3{ background: linear-gradient(135deg, rgba(255,255,255,.10), rgba(0,0,0,.88)), radial-gradient(900px 380px at 50% 10%, rgba(140,160,255,.20), transparent 60%); }
+
+    .card-body-mini{
+      padding: 14px 14px 16px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      background: rgba(10,10,12,.70);
+    }
+    .card-title-mini{
+      margin:0;
+      font-weight:700;
+      letter-spacing:.02em;
+      font-size: 1.02rem;
+    }
+
+    footer{
+      border-top: 1px solid var(--stroke);
+      padding: 34px 0;
+      color: rgba(243,243,243,.55);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg navbar-dark nav-blur sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-uppercase" href="#" style="letter-spacing:.12em;">Maite</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div id="nav" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#magazin">Magazin</a></li>
+          <li class="nav-item"><a class="nav-link" href="#poster">Poster</a></li>
+          <li class="nav-item"><a class="nav-link" href="Index.html">Homepage</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container position-relative">
+      <div class="row g-4 align-items-end">
+        <div class="col-lg-8">
+          <div class="kicker mb-2">Portfolio • Grafisch</div>
+          <h1 class="hero-title mb-3">Grafisch</h1>
+          <p class="hero-sub mb-4">
+            Layouts, posters en branding-achtige designs met een clean, modern gevoel.
+            Rustige grid, sterke typografie, en details die net “pro” genoeg zijn.
+          </p>
+
+          <div class="d-flex flex-wrap gap-2">
+            <span class="pill"><span class="dot"></span> Layout</span>
+            <span class="pill"><span class="dot"></span> Typography</span>
+            <span class="pill"><span class="dot"></span> Color</span>
+            <span class="pill"><span class="dot"></span> Print-ready</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BIG BLOCKS -->
+  <section>
+    <div class="container">
+      <div class="row g-4">
+
+        <!-- MAGAZIN -->
+        <div class="col-12">
+          <a href="Magazin.html" target="_blank" class="text-decoration-none text-white">
+            <div class="big-block">
+              <div class="big-inner">
+                <div class="d-flex align-items-start gap-3">
+                  <h2 class="block-title">Magazin</h2>
+                  <div class="open-btn">→</div>
+                </div>
+                <div class="d-flex flex-wrap gap-2 align-items-center">
+                  <span class="tag">Editorial</span>
+                  <span class="tag">Grid</span>
+                  <span class="tag">Typography</span>
+                  <span class="meta ms-auto">Selectie van layouts & spreads</span>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- POSTER -->
+        <div class="col-12">
+          <a href="Poster.html" target="_blank" class="text-decoration-none text-white">
+            <div class="big-block">
+              <div class="big-inner">
+                <div class="d-flex align-items-start gap-3">
+                  <h2 class="block-title">Poster</h2>
+                  <div class="open-btn">→</div>
+                </div>
+                <div class="d-flex flex-wrap gap-2 align-items-center">
+                  <span class="tag">Bold type</span>
+                  <span class="tag">Concept</span>
+                  <span class="tag">Print</span>
+                  <span class="meta ms-auto">Posters met impact & helder verhaal</span>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  
+
+  
+
+  <footer>
+    <div class="container d-flex justify-content-between flex-wrap gap-2">
+      <div>© <span id="year"></span> Maite</div>
+      <div style="text-transform:uppercase; letter-spacing:.12em;">Grafisch</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

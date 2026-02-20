@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Programmeren | Maite</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0c0c0f;
+      --panel: rgba(255,255,255,.04);
+      --stroke: rgba(255,255,255,.12);
+      --text:#f3f3f3;
+      --muted: rgba(243,243,243,.65);
+      --accent:#b10000;
+      --accentSoft: rgba(177,0,0,.18);
+    }
+
+    html{ scroll-behavior:smooth; }
+    body{
+      font-family:"Space Grotesk", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1000px 520px at 15% -10%, rgba(177,0,0,.18), transparent 60%),
+        radial-gradient(900px 520px at 85% 0%, rgba(255,255,255,.06), transparent 55%),
+        var(--bg);
+    }
+
+    /* NAV */
+    .nav-blur{
+      background: rgba(8,8,10,.55);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--stroke);
+    }
+    .nav-link{
+      color: rgba(243,243,243,.75) !important;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      font-size:.82rem;
+    }
+    .nav-link:hover{ color: var(--text) !important; }
+
+    /* HERO */
+    .hero{
+      position: relative;
+      overflow:hidden;
+      border-bottom: 1px solid var(--stroke);
+      min-height: 52vh;
+      display:flex;
+      align-items:flex-end;
+      padding: 88px 0 64px;
+
+      /* placeholder hero bg (vervang door je code-hero image later) */
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.10), rgba(0,0,0,.78)),
+        radial-gradient(1200px 520px at 30% 10%, rgba(255,255,255,.10), transparent 60%),
+        linear-gradient(135deg, rgba(60,200,120,.16), rgba(0,0,0,.90));
+    }
+    .kicker{
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-size:.78rem;
+      color: rgba(243,243,243,.68);
+    }
+    .hero-title{
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      font-size: clamp(2.6rem, 6vw, 5.4rem);
+      line-height: .92;
+      margin:0;
+    }
+    .hero-sub{
+      color: var(--muted);
+      max-width: 70ch;
+      margin-top: .8rem;
+    }
+
+    /* Pills */
+    .pill{
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.03);
+      color: rgba(243,243,243,.80);
+      padding: .45rem .7rem;
+      border-radius: 999px;
+      font-size: .82rem;
+      letter-spacing: .06em;
+      display:inline-flex;
+      align-items:center;
+      gap:.45rem;
+      white-space: nowrap;
+    }
+    .dot{
+      width:8px; height:8px; border-radius:999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(177,0,0,.12);
+      display:inline-block;
+    }
+
+    section{ padding: 64px 0; }
+
+    /* Big list block like your mock */
+    .topic-panel{
+      border-radius: 22px;
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      box-shadow: 0 22px 70px rgba(0,0,0,.45);
+      position: relative;
+    }
+    .topic-panel::before{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        radial-gradient(1000px 420px at 50% 40%, rgba(177,0,0,.16), transparent 65%),
+        linear-gradient(180deg, rgba(0,0,0,.10), rgba(0,0,0,.68));
+      pointer-events:none;
+    }
+
+    .topic-inner{
+      position: relative;
+      padding: clamp(26px, 3.2vw, 44px);
+      display:flex;
+      flex-direction:column;
+      gap: 18px;
+    }
+
+    .topic{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      padding: 16px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.02);
+      transition: border-color .2s ease, transform .2s ease, background .2s ease;
+    }
+    .topic:hover{
+      transform: translateY(-2px);
+      border-color: rgba(177,0,0,.45);
+      background: rgba(177,0,0,.08);
+    }
+
+    .topic h3{
+      margin:0;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      font-size: clamp(1.3rem, 3.2vw, 3rem);
+      color: rgba(177,0,0,.78);
+      line-height: 1.0;
+    }
+
+    .topic small{
+      color: rgba(243,243,243,.62);
+      display:block;
+      margin-top: 6px;
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: .92rem;
+      max-width: 64ch;
+    }
+
+    .go{
+      width: 46px; height: 46px;
+      border-radius: 999px;
+      display:grid; place-items:center;
+      background: rgba(0,0,0,.28);
+      border: 1px solid rgba(255,255,255,.14);
+      color: rgba(243,243,243,.92);
+      font-weight: 700;
+      flex: 0 0 auto;
+    }
+    .topic:hover .go{
+      border-color: rgba(177,0,0,.55);
+      background: rgba(177,0,0,.14);
+    }
+
+    /* “mini projects” cards */
+    .mini{
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      padding: 18px;
+    }
+    .mini-title{
+      margin:0;
+      font-weight:700;
+      letter-spacing:.02em;
+    }
+    .meta{
+      color: rgba(243,243,243,.62);
+      font-size:.92rem;
+    }
+
+    footer{
+      border-top: 1px solid var(--stroke);
+      padding: 34px 0;
+      color: rgba(243,243,243,.55);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg navbar-dark nav-blur sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-uppercase" href="#" style="letter-spacing:.12em;">Maite</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div id="nav" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#topics">Topics</a></li>
+          <li class="nav-item"><a class="nav-link" href="#mini">Mini projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="Index.html" target="_blank">Homepage</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container position-relative">
+      <div class="kicker">Portfolio • Programmeren</div>
+      <h1 class="hero-title">Programmeren</h1>
+      <p class="hero-sub">
+        Kleine projecten, speelse ideeën en clean gemaakte pagina’s. Alles met een duidelijke structuur en UI.
+      </p>
+
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        <span class="pill"><span class="dot"></span> HTML/CSS</span>
+        <span class="pill"><span class="dot"></span> JavaScript</span>
+        <span class="pill"><span class="dot"></span> UI</span>
+        <span class="pill"><span class="dot"></span> Bootstrap</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- TOPICS (your big red list vibe) -->
+  <section id="topics">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="kicker">Topics</div>
+          <h2 class="fw-bold">Mijn projecten</h2>
+          <p style="color:var(--muted); max-width: 70ch;">
+            De eerste 2 projecten zijn gemaakt tijdens de lessen toen ik pas net leerden programmeren.
+          </p>
+        </div>
+      </div>
+
+      <div class="topic-panel mt-3">
+        <div class="topic-inner">
+
+          <a href="WEB/CSS introduction_Puppies_startbestanden/Index.html" target="_blank" class="topic text-decoration-none text-white">
+            <div>
+              <h3>Puppies</h3>
+              <small>Mini site: adoptie cards + filter (ras/leeftijd) + detail modal.</small>
+              
+            </div>
+            <div class="go">↗</div>
+          </a>
+
+           <a href="WEB/H7_Praktische proef Bananenvliegjes_MaiteBroekhuijsen/" target="_blank" class="topic text-decoration-none text-white">
+            <div>
+              <h3>Banannenvliegjes</h3>
+              <small>Fun explainer site: infographic sections + quiz component.</small>
+            </div>
+            <div class="go">↗</div>
+          </a>
+<hr>
+        
+          <p>De rest van de projecten zijn daarna gemaakt ook voor opdrachten maar ook gewoon om te oefenen en nieuwe dingen uit te proberen. Alle projecten zijn gemaakt met HTML en CSS, met de assistentie van AI (Copilot) voor sommige projecten, maar ik heb altijd zelf de code geschreven en aangepast. De projecten zijn bedoeld om mijn groei en creativiteit te laten zien, en om te laten zien dat ik plezier heb in het maken van mooie en functionele webpagina’s. AI word tegenwoordig steeds belangrijker, in programmeren word het ook gebruikt en ik heb geleerd om samen met AI te werken, AI maakt geen projecten voor mij, maar assisteert mij alleen als ik het nodig heb.</p>
+
+          <a href="WEB/muziekband/Index.html" target="_blank" class="topic text-decoration-none text-white">
+            <div>
+              <h3>Muziekband</h3>
+              <small>Band website: tour dates, releases, embedded video en merch section.</small>
+            </div>
+            <div class="go">↗</div>
+          </a>
+
+          <a href="WEB/EK Wielrenen/html.index.html" target="_blank" class="topic text-decoration-none text-white">
+            <div>
+              <h3>Wielrennen</h3>
+              <small>Race dashboard: stages, teams, standings layout (dummy data).</small>
+            </div>
+            <div class="go">↗</div>
+          </a>
+
+          <a href="WEB/Maite_5DCM_Famousfilmmonster/Index.html" target="_blank" class="topic text-decoration-none text-white">
+            <div>
+              <h3>Famous Film Monster</h3>
+              <small>Portfolio museum-layout met grid + fullscreen viewer (lightbox).</small>
+            </div>
+            <div class="go">↗</div>
+          </a>
+
+          <a href="WEB/Zonnestelsel/Index.html" target="_blank" class="topic text-decoration-none text-white">
+            <div>
+              <h3>Zonnestelsel</h3>
+              <small>Interactive page: planet cards + orbit animation (subtle).</small>
+            </div>
+            <div class="go">↗</div>
+          </a>
+
+          <a href="WEB/H7_Praktische proef Bananenvliegjes_MaiteBroekhuijsen/" target="_blank" class="topic text-decoration-none text-white">
+            <div>
+              <h3>Banannenvliegjes</h3>
+              <small>Fun explainer site: infographic sections + quiz component.</small>
+            </div>
+            <div class="go">↗</div>
+          </a>
+
+           <a href="WEB/Maite_5DCM_Opdracht/index.html" target="_blank" class="topic text-decoration-none text-white">
+            <div>
+              <h3>Formule 1</h3>
+              <small>Portfolio museum-layout met grid + fullscreen viewer (lightbox).</small>
+            </div>
+            <div class="go">↗</div>
+          </a>
+
+          <a href="WEB/CSS_selectors_videogames_startbestanden/index.html" target="_blank" class="topic text-decoration-none text-white">
+            <div>
+              <h3>Videogames</h3>
+              <small>Game library UI met search, tags en “featured” hero card.</small>
+            </div>
+            <div class="go">↗</div>
+          </a>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+
+
+  <footer>
+    <div class="container d-flex justify-content-between flex-wrap gap-2">
+      <div>© <span id="year"></span> Maite</div>
+      <div style="text-transform:uppercase; letter-spacing:.12em;">Programmeren</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

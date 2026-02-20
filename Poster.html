@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Poster</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- PDF.js library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <style>
+    :root{
+      --bg:#0c0c0f;
+      --panel: rgba(255,255,255,.04);
+      --stroke: rgba(255,255,255,.12);
+      --text:#f3f3f3;
+      --muted: rgba(243,243,243,.65);
+      --accent:#b10000;
+    }
+
+    html{ scroll-behavior:smooth; }
+    body{
+      font-family:"Space Grotesk", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1000px 520px at 15% -10%, rgba(177,0,0,.18), transparent 60%),
+        radial-gradient(900px 520px at 85% 0%, rgba(255,255,255,.06), transparent 55%),
+        var(--bg);
+    }
+
+    /* NAV */
+    .nav-blur{
+      background: rgba(8,8,10,.55);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--stroke);
+    }
+    .nav-link{
+      color: rgba(243,243,243,.75) !important;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      font-size:.82rem;
+    }
+    .nav-link:hover{ color: var(--text) !important; }
+
+    /* HERO */
+    .hero{
+      position: relative;
+      overflow:hidden;
+      border-bottom: 1px solid var(--stroke);
+      min-height: 52vh;
+      display:flex;
+      align-items:flex-end;
+      padding: 88px 0 64px;
+
+      /* placeholder hero background */
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.78)),
+        radial-gradient(1200px 520px at 30% 10%, rgba(255,255,255,.10), transparent 60%),
+        linear-gradient(135deg, rgba(255,120,0,.18), rgba(0,0,0,.90));
+    }
+    .kicker{
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-size:.78rem;
+      color: rgba(243,243,243,.68);
+    }
+    .hero-title{
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      font-size: clamp(2.8rem, 6.4vw, 5.6rem);
+      line-height: .92;
+      margin:0;
+    }
+    .hero-sub{
+      color: var(--muted);
+      max-width: 70ch;
+      margin-top: .8rem;
+    }
+
+    /* Pills */
+    .pill{
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.03);
+      color: rgba(243,243,243,.80);
+      padding: .45rem .7rem;
+      border-radius: 999px;
+      font-size: .82rem;
+      letter-spacing: .06em;
+      display:inline-flex;
+      align-items:center;
+      gap:.45rem;
+      white-space: nowrap;
+    }
+    .dot{
+      width:8px; height:8px; border-radius:999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(177,0,0,.12);
+      display:inline-block;
+    }
+
+    section{ padding: 64px 0; }
+
+    /* Poster list item (big block) */
+    .poster{
+      border-radius: 22px;
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,.10);
+      background: var(--panel);
+      box-shadow: 0 22px 70px rgba(0,0,0,.45);
+      transition: transform .25s ease, border-color .25s ease;
+      position: relative;
+    }
+    .poster:hover{
+      transform: translateY(-6px);
+      border-color: rgba(177,0,0,.55);
+    }
+
+    .art{
+      position: relative;
+      height: clamp(240px, 36vw, 500px);
+      display:flex;
+      align-items:flex-end;
+      isolation:isolate;
+      cursor: pointer;
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+    .art:hover {
+      transform: scale(1.02);
+    }
+    .art::after{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        radial-gradient(900px 380px at 50% 35%, rgba(0,0,0,.16), transparent 60%),
+        linear-gradient(180deg, rgba(0,0,0,.06), rgba(0,0,0,.72));
+      pointer-events:none;
+      z-index: 1;
+    }
+
+    /* Placeholder poster “looks” */
+    .a1{ background: radial-gradient(1200px 520px at 35% 10%, rgba(255,255,255,.12), transparent 55%),
+                    linear-gradient(135deg, rgba(220,220,220,.14), rgba(0,0,0,.90)); }
+    .a2{ background: radial-gradient(1200px 520px at 55% 10%, rgba(255,255,255,.12), transparent 55%),
+                    linear-gradient(135deg, rgba(255,120,120,.18), rgba(0,0,0,.92)); }
+    .a3{ background: radial-gradient(1200px 520px at 40% 10%, rgba(255,255,255,.12), transparent 55%),
+                    linear-gradient(135deg, rgba(80,160,255,.18), rgba(0,0,0,.92)); }
+    .a4{ background: radial-gradient(1200px 520px at 50% 10%, rgba(255,255,255,.12), transparent 55%),
+                    linear-gradient(135deg, rgba(0,210,160,.16), rgba(0,0,0,.92)); }
+    .a5{ background: radial-gradient(1200px 520px at 60% 10%, rgba(255,255,255,.12), transparent 55%),
+                    linear-gradient(135deg, rgba(255,210,0,.16), rgba(0,0,0,.92)); }
+    .a6{ background: radial-gradient(1200px 520px at 30% 10%, rgba(255,255,255,.12), transparent 55%),
+                    linear-gradient(135deg, rgba(177,0,0,.20), rgba(0,0,0,.92)); }
+
+    .title-row{
+      position: relative;
+      z-index: 2;
+      width:100%;
+      padding: 18px 22px 22px;
+      display:flex;
+      flex-wrap:wrap;
+      align-items:end;
+      justify-content:space-between;
+      gap: 10px;
+    }
+
+    .poster-title{
+      margin:0;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: clamp(1.4rem, 3.6vw, 3.2rem);
+      line-height: .95;
+    }
+
+    .open{
+      width: 44px; height: 44px;
+      border-radius: 999px;
+      display:grid; place-items:center;
+      background: rgba(177,0,0,.12);
+      border: 1px solid rgba(177,0,0,.30);
+      color: rgba(243,243,243,.92);
+      font-weight: 700;
+      flex: 0 0 auto;
+    }
+
+    .info{
+      background: rgba(10,10,12,.72);
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding: 16px 22px 18px;
+      display:flex;
+      flex-wrap:wrap;
+      gap: 10px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .meta{
+      color: rgba(243,243,243,.62);
+      font-size:.92rem;
+    }
+    .tag{
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.03);
+      color: rgba(243,243,243,.80);
+      padding: .42rem .66rem;
+      border-radius: 999px;
+      font-size: .78rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    footer{
+      border-top: 1px solid var(--stroke);
+      padding: 34px 0;
+      color: rgba(243,243,243,.55);
+    }
+
+    /* Modal PDF styling */
+    .modal-content {
+      background: linear-gradient(135deg, rgba(20,20,25,0.95), rgba(255,120,0,0.05));
+      border: 3px solid rgba(255,120,0,0.4);
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.8), 0 0 40px rgba(255,120,0,0.2);
+      backdrop-filter: blur(10px);
+    }
+    .modal-header {
+      border: none;
+      background: rgba(255,255,255,0.05);
+      border-radius: 17px 17px 0 0;
+    }
+    .modal-body {
+      padding: 20px;
+    }
+    .pdf-modal-container {
+      width: 100%;
+      height: 75vh;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f5f5f0;
+      box-shadow: inset 0 2px 10px rgba(0,0,0,0.2);
+      animation: modalZoom 0.4s ease-out;
+    }
+    .pdf-modal-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    @keyframes modalZoom {
+      from {
+        transform: scale(0.95);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg navbar-dark nav-blur sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-uppercase" href="#" style="letter-spacing:.12em;">Maite</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div id="nav" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#list">Posters</a></li>
+          <li class="nav-item"><a class="nav-link" href="Index.html">Homepage</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container position-relative">
+      <div class="kicker">Grafisch • Poster</div>
+      <h1 class="hero-title">Poster</h1>
+      <p class="hero-sub">
+        Een selectie posters en illustratieve projecten. Grote titels, duidelijke composities, en een clean finish.
+      </p>
+
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        <span class="pill"><span class="dot"></span> Composition</span>
+        <span class="pill"><span class="dot"></span> Typography</span>
+        <span class="pill"><span class="dot"></span> Illustration</span>
+        <span class="pill"><span class="dot"></span> Print-ready</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- LIST -->
+  <section id="list">
+    <div class="container">
+      <div class="row g-4">
+
+        <div class="col-12">
+          <article class="poster">
+            <div class="art a1" data-pdf="PDF/character design_Maite_Broekhuijsen_4DGT2 (1).pdf" data-bs-toggle="modal" data-bs-target="#pdfModal" style="background-image: none; display: flex; align-items: center; justify-content: center; position: relative; flex-direction: column; text-align: center;">
+              <div style="position: absolute; inset: 0; background: #f6bb6e; border-radius: 18px; z-index:1;"></div>
+              <div style="z-index:2; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%;">
+                <img src="Img/cat.png" alt="Character Design icoon" style="max-height: 100px; max-width: 100px; object-fit: contain; margin-bottom: 12px;" />
+                <h2 class="poster-title" style="margin:0;">Character Design</h2>
+              </div>
+            </div>
+            <div class="info">
+              <div class="meta">Poster • Concept • 2024</div>
+              
+              <div class="d-flex flex-wrap gap-2">
+                <span class="tag">Illustration</span>
+                <span class="tag">Sketch</span>
+                <span class="tag">Character</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+       
+
+        <div class="col-12">
+          <article class="poster">
+            <div class="art a3" data-pdf="PDF/ijsjes-Scriptposter_MaiteBroekhuijsen_5DCM.pdf" data-bs-toggle="modal" data-bs-target="#pdfModal" style="background-image: none; display: flex; align-items: center; justify-content: center; position: relative; flex-direction: column; text-align: center;">
+              <div style="position: absolute; inset: 0; background: #ffb7d1; border-radius: 18px; z-index:1;"></div>
+              <div style="z-index:2; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%;">
+                <img src="Img/ijsje.webp" alt="Ijsjes scriptposter icoon" style="max-height: 100px; max-width: 100px; object-fit: contain; margin-bottom: 12px;" />
+                <h2 class="poster-title" style="margin:0;">Ijsjes scriptposter</h2>
+              </div>
+            </div>
+            <div class="info">
+              <div class="meta">Poster • Typography • 2024</div>
+              
+              <div class="d-flex flex-wrap gap-2">
+                <span class="tag">Type</span>
+                <span class="tag">Grid</span>
+                <span class="tag">Balance</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12">
+          <article class="poster">
+            <div class="art a4" data-pdf="PDF/ModeDieren_LadyFloortje_MaiteBroekhuijsen_5DCM.pdf" data-bs-toggle="modal" data-bs-target="#pdfModal" style="background-image: none; display: flex; align-items: center; justify-content: center; position: relative; flex-direction: column; text-align: center;">
+              <div style="position: absolute; inset: 0; background: #ffe6b7; border-radius: 18px; z-index:1;"></div>
+              <div style="z-index:2; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%;">
+                <img src="Img/kroon.png" alt="Lady Floortje icoon" style="max-height: 100px; max-width: 100px; object-fit: contain; margin-bottom: 12px;" />
+                <h2 class="poster-title" style="margin:0;">Lady Floortje</h2>
+              </div>
+            </div>
+            <div class="info">
+              <div class="meta">Poster • Portrait • 2024</div>
+               
+              <div class="d-flex flex-wrap gap-2">
+                <span class="tag">Portrait</span>
+                <span class="tag">Mood</span>
+                <span class="tag">Detail</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12">
+          <article class="poster">
+            <div class="art a5" data-pdf="PDF/herwerking kinderboek.pdf" data-bs-toggle="modal" data-bs-target="#pdfModal" style="background-image: none; display: flex; align-items: center; justify-content: center; position: relative; flex-direction: column; text-align: center;">
+              <div style="position: absolute; inset: 0; background: #d0e6ff; border-radius: 18px; z-index:1;"></div>
+              <div style="z-index:2; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%;">
+                <div style="display: flex; justify-content: center; align-items: flex-end; margin-bottom: 12px;">
+                  <img src="Img/shark.png" alt="Herwerking Kinderboek icoon shark" style="max-height: 150px; max-width: 120px; object-fit: contain; margin-right: 10px;" />
+                  <img src="Img/wendigo.png" alt="Herwerking Kinderboek icoon wendigo" style="max-height: 150px; max-width: 120px; object-fit: contain; margin-left: 10px;" />
+                </div>
+                <h2 class="poster-title" style="margin:0;">Herwerking Kinderboek</h2>
+              </div>
+            </div>
+            <div class="info">
+              <div class="meta">Poster • Redesign • 2024</div>
+             
+              <div class="d-flex flex-wrap gap-2">
+                <span class="tag">Redesign</span>
+                <span class="tag">Cover</span>
+                <span class="tag">Layout</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Extra slot (optional) -->
+        <div class="col-12">
+          <article class="poster">
+            <div class="art a6" data-pdf="PDF/TYPoster_MaiteBroekhuijsen_6DCM (1).pdf" data-bs-toggle="modal" data-bs-target="#pdfModal" style="background-image: none; display: flex; align-items: center; justify-content: center; position: relative; flex-direction: column; text-align: center;">
+              <div style="position: absolute; inset: 0; background: #5c0303; border-radius: 18px; z-index:1;"></div>
+              <div style="z-index:2; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%;">
+                <img src="Img/porshe.png" alt="Porsche icoon" style="max-height: 80px; max-width: 80px; object-fit: contain; margin-bottom: 12px;" />
+                <h2 class="poster-title" style="margin:0;">Porsche</h2>
+              </div>
+            </div>
+            <div class="info">
+              <div class="meta">Poster • Concept • 2024</div>
+              
+              <div class="d-flex flex-wrap gap-2">
+                <span class="tag">Concept</span>
+                <span class="tag">Bold</span>
+                <span class="tag">Print</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+ 
+
+  <footer>
+    <div class="container d-flex justify-content-between flex-wrap gap-2">
+      <div>© <span id="year"></span> Maite</div>
+      <div style="text-transform:uppercase; letter-spacing:.12em;">Poster</div>
+    </div>
+  </footer>
+
+  <!-- PDF Modal -->
+  <div class="modal fade" id="pdfModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title pdf-title">PDF Viewer</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="pdf-modal-container">
+            <iframe src="" type="application/pdf"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Set PDF.js worker
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // PDF Preview Rendering
+    async function renderPDFPreview(pdfPath, element) {
+      try {
+        const pdf = await pdfjsLib.getDocument(pdfPath).promise;
+        const page = await pdf.getPage(1);
+        
+        // Set canvas size based on page dimensions
+        const viewport = page.getViewport({ scale: 1.5 });
+        const canvas = document.createElement('canvas');
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        
+        const context = canvas.getContext('2d');
+        await page.render({
+          canvasContext: context,
+          viewport: viewport
+        }).promise;
+        
+        // Convert canvas to data URL and set as background
+        const imageData = canvas.toDataURL('image/jpeg');
+        element.style.backgroundImage = `url('${imageData}')`;
+      } catch (error) {
+        console.log('PDF preview failed for:', pdfPath);
+      }
+    }
+
+    // Load previews for all poster items
+    document.querySelectorAll('.art[data-pdf]').forEach(element => {
+      const pdfPath = element.getAttribute('data-pdf');
+      renderPDFPreview(pdfPath, element);
+    });
+
+    // PDF Modal Handler
+    document.addEventListener('click', function(e) {
+      const artElement = e.target.closest('.art[data-pdf]');
+      if (artElement) {
+        const pdfPath = artElement.getAttribute('data-pdf');
+        const title = artElement.querySelector('.poster-title')?.textContent || 'PDF';
+        
+        const modalTitle = document.querySelector('#pdfModal .pdf-title');
+        const modalIframe = document.querySelector('#pdfModal iframe');
+        
+        if (modalTitle) modalTitle.textContent = title;
+        if (modalIframe) modalIframe.src = pdfPath;
+      }
+    });
+  </script>
+</body>
+</html>

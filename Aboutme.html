@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Me</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0c0c0f;
+      --panel: rgba(255,255,255,.04);
+      --stroke: rgba(255,255,255,.12);
+      --text:#f3f3f3;
+      --muted: rgba(243,243,243,.65);
+      --accent:#b10000;
+    }
+
+    html{ scroll-behavior:smooth; }
+    body{
+      font-family:"Space Grotesk", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1000px 520px at 15% -10%, rgba(177,0,0,.18), transparent 60%),
+        radial-gradient(900px 520px at 85% 0%, rgba(255,255,255,.06), transparent 55%),
+        var(--bg);
+    }
+
+    /* NAV */
+    .nav-blur{
+      background: rgba(8,8,10,.55);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--stroke);
+    }
+    .nav-link{
+      color: rgba(243,243,243,.75) !important;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      font-size:.82rem;
+    }
+    .nav-link:hover{ color: var(--text) !important; }
+
+    /* HERO */
+    .hero{
+      position: relative;
+      overflow:hidden;
+      border-bottom: 1px solid var(--stroke);
+      padding: 90px 0 70px;
+      background: linear-gradient(180deg, rgba(0,0,0,.10), rgba(0,0,0,.75));
+    }
+    .hero::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(850px 420px at 50% 35%, rgba(255,255,255,.10), transparent 60%),
+        radial-gradient(900px 520px at 15% 10%, rgba(177,0,0,.16), transparent 65%);
+      pointer-events:none;
+    }
+
+    .hero-title{
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: clamp(2.6rem, 6.2vw, 5.4rem);
+      line-height: .92;
+    }
+
+    .avatar{
+      /* Responsive: schaal tussen 70px en 110px afhankelijk van viewport */
+      width: clamp(70px, 9vw, 110px);
+      height: clamp(70px, 9vw, 110px);
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.18);
+      background:
+        radial-gradient(120px 120px at 30% 20%, rgba(255,255,255,.22), transparent 55%),
+        linear-gradient(135deg, rgba(177,0,0,.18), rgba(0,0,0,.84));
+      box-shadow: 0 18px 55px rgba(0,0,0,.45);
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+      /* voorkom dat flexbox de avatar uit elkaar trekt */
+      flex: 0 0 auto;
+    }
+    .avatar img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      object-position:center center;
+      display:block;
+      transition: transform .15s ease;
+    }
+
+    section{ padding: 64px 0; }
+
+    /* ABOUT blocks */
+    .block{
+      border-radius: 22px;
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      box-shadow: 0 22px 70px rgba(0,0,0,.45);
+    }
+
+    .imgbox{
+      min-height: 320px;
+      height: 100%;
+      border-right: 1px solid rgba(255,255,255,.08);
+      background: rgba(0,0,0,.25);
+      position: relative;
+      overflow:hidden;
+    }
+    .imgbox.right{
+      border-right: none;
+      border-left: 1px solid rgba(255,255,255,.08);
+    }
+    .imgbox img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      filter: contrast(1.05) saturate(1.05);
+    }
+    .imgbox::after{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.65));
+      pointer-events:none;
+    }
+
+    .textbox{
+      padding: 28px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap: 10px;
+      min-height: 320px;
+    }
+
+    .bigtext{
+      margin:0;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+      line-height: 1.15;
+    }
+    .muted{ color: var(--muted); }
+
+    /* Caption line like in your screenshot */
+    .center-line{
+      text-align:center;
+      text-transform: uppercase;
+      letter-spacing: .10em;
+      color: rgba(243,243,243,.82);
+      font-weight: 700;
+      margin: 50px 0 18px;
+    }
+
+    footer{
+      border-top: 1px solid var(--stroke);
+      padding: 34px 0;
+      color: rgba(243,243,243,.55);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg navbar-dark nav-blur sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-uppercase" href="#" style="letter-spacing:.12em;">Maite</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div id="nav" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#favorites">Favorites</a></li>
+          <li class="nav-item"><a class="nav-link" href="Index.html">Homepage</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container position-relative text-center">
+      <h1 class="hero-title mb-3">ABOUT ME</h1>
+
+      <!-- Avatar -->
+      <div class="d-flex justify-content-center mb-3">
+        <div class="avatar">
+          <img src="Img/anotherme.png" alt="Avatar">
+          <!-- Vervang dit door jouw avatar bestand -->
+          <!-- <img src="assets/avatar.png" alt="Avatar"> -->
+          <span class="fw-bold" style="color:rgba(243,243,243,.85); letter-spacing:.08em;">AV</span>
+        </div>
+      </div>
+
+      <p class="muted mx-auto" style="max-width: 72ch;">
+        Hoi! Ik ben Maite, een enthousiaste audiovisuele student met een passie voor creativiteit en storytelling.
+        Welkom op mijn About Me pagina, waar ik graag een beetje meer over mezelf deel!
+      </p>
+    </div>
+  </header>
+
+  <!-- ABOUT BLOCKS -->
+  <section id="about">
+    <div class="container">
+      <div class="row g-4">
+
+        <!-- Block 1: Dog (image left, text right) -->
+        <div class="col-12">
+          <div class="block">
+            <div class="row g-0">
+              <div class="col-lg-5">
+                <div class="imgbox">
+                  <img src="Img/floortje.jpeg" alt="Floortje">
+              
+                  <div style="position:absolute; inset:0; background:
+                    radial-gradient(900px 420px at 30% 10%, rgba(255,255,255,.14), transparent 60%),
+                    linear-gradient(135deg, rgba(255,190,0,.12), rgba(0,0,0,.88));"></div>
+                </div>
+              </div>
+              <div class="col-lg-7">
+                <div class="textbox">
+                  <p class="bigtext">
+                    IK HEB EEN PRACHTIGE HOND GENAAMD FLOORTJE, OP HET MOMENT IS ZE 10 JAAR OUD
+                  </p>
+                  <p class="muted mb-0">
+                    Floortje is een lieve en speelse hond die altijd blij is om me te zien. We maken vaak wandelingen in het veld en ze houdt ervan om geaaid te worden. ze is 5 jaar geleden bij mij gekomen als zwerf hond uit romenie gekomen en sindsdien is ze een belangrijk deel van mijn leven.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Block 2: FNAF (text left, image right) -->
+        <div class="col-12">
+          <div class="block">
+            <div class="row g-0">
+              <div class="col-lg-7 order-2 order-lg-1">
+                <div class="textbox">
+                  <p class="bigtext">
+                    Ik spendeer graag mijn vrije tijd met de liefde van mijn leven
+                  </p>
+                  <p class="muted mb-0">
+                    We leerden elkaar op school kennen en sindsdien zijn we onafscheidelijk. We delen alles en vertellen elkaar ook alles. Samen lachen we om de kleine dingen in het leven en steunen we elkaar door dik en dun. Ik ben ontzettend dankbaar om zo'n geweldige partner aan mijn zijde te hebben.
+                  </p>
+                </div>
+              </div>
+              <div class="col-lg-5 order-1 order-lg-2">
+                <div class="imgbox right">
+                  <img src="Img/mm.jpeg" alt="">
+                  <div style="position:absolute; inset:0; background:
+                    radial-gradient(900px 420px at 70% 10%, rgba(255,255,255,.14), transparent 60%),
+                    linear-gradient(135deg, rgba(177,0,0,.16), rgba(0,0,0,.90));"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Title line before shark -->
+        <div class="col-12">
+          <div class="center-line">
+            Hier zijn 10 beelden die beschrijven wie ik ben:
+          </div>
+        </div>
+
+        <!-- Block 3: Shark (full width image style) -->
+        <div class="col-12" id="favorites">
+          <div class="block">
+            <div class="imgbox" style="min-height: 600px; border-right:none;">
+              <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 200%; position: relative;">
+                <button id="carousel-prev" style="position:absolute; left:10px; top:50%; transform:translateY(-50%); z-index:3; background:rgba(0,0,0,0.3); border:none; color:white; font-size:2rem; border-radius:50%; width:40px; height:40px; cursor:pointer;">&#8592;</button>
+                <img id="carousel-img" src="" alt="" style="max-height:520px; max-width:90%; border-radius:18px; box-shadow:0 4px 24px rgba(0,0,0,0.18); background:#222;" />
+                <button id="carousel-next" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); z-index:3; background:rgba(0,0,0,0.3); border:none; color:white; font-size:2rem; border-radius:50%; width:40px; height:40px; cursor:pointer;">&#8594;</button>
+                <div id="carousel-text" style="margin-top:24px; background:rgba(255,255,255,0.12); color:rgba(243,243,243,0.95); border-radius:12px; padding:1rem 2rem; min-height:48px; font-size:1.2rem; text-align:center; width:80%; box-shadow:0 2px 8px rgba(0,0,0,0.08);"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+ 
+  <footer>
+    <div class="container d-flex justify-content-between flex-wrap gap-2">
+      <div>© <span id="year"></span> Maite</div>
+      <div style="text-transform:uppercase; letter-spacing:.12em;">About</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="carousel.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

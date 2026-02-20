@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Animeren</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0c0c0f;
+      --panel: rgba(255,255,255,.04);
+      --stroke: rgba(255,255,255,.12);
+      --text:#f3f3f3;
+      --muted: rgba(243,243,243,.65);
+      --accent:#b10000;
+    }
+
+    html{ scroll-behavior:smooth; }
+    body{
+      font-family:"Space Grotesk", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1000px 520px at 15% -10%, rgba(177,0,0,.18), transparent 60%),
+        radial-gradient(900px 520px at 85% 0%, rgba(255,255,255,.06), transparent 55%),
+        var(--bg);
+    }
+
+    /* NAV */
+    .nav-blur{
+      background: rgba(8,8,10,.55);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--stroke);
+    }
+    .nav-link{
+      color: rgba(243,243,243,.75) !important;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      font-size:.82rem;
+    }
+    .nav-link:hover{ color: var(--text) !important; }
+
+    /* HERO */
+    .hero{
+      position: relative;
+      overflow:hidden;
+      border-bottom: 1px solid var(--stroke);
+      min-height: 52vh;
+      display:flex;
+      align-items:flex-end;
+      padding: 88px 0 64px;
+
+      /* placeholder hero background */
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.10), rgba(0,0,0,.78)),
+        radial-gradient(1200px 520px at 25% 10%, rgba(255,255,255,.10), transparent 60%),
+        linear-gradient(135deg, rgba(0,210,160,.16), rgba(0,0,0,.90));
+    }
+    .kicker{
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-size:.78rem;
+      color: rgba(243,243,243,.68);
+    }
+    .hero-title{
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      font-size: clamp(2.6rem, 6vw, 5.4rem);
+      line-height: .92;
+      margin:0;
+    }
+    .hero-sub{
+      color: var(--muted);
+      max-width: 70ch;
+      margin-top: .8rem;
+    }
+
+    /* Pills */
+    .pill{
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.03);
+      color: rgba(243,243,243,.80);
+      padding: .45rem .7rem;
+      border-radius: 999px;
+      font-size: .82rem;
+      letter-spacing: .06em;
+      display:inline-flex;
+      align-items:center;
+      gap:.45rem;
+      white-space: nowrap;
+    }
+    .dot{
+      width:8px; height:8px; border-radius:999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(177,0,0,.12);
+      display:inline-block;
+    }
+
+    section{ padding: 64px 0; }
+
+    /* Big items */
+    .item{
+      border-radius: 22px;
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,.10);
+      background: var(--panel);
+      box-shadow: 0 22px 70px rgba(0,0,0,.45);
+      transition: transform .25s ease, border-color .25s ease;
+      position: relative;
+    }
+    .item:hover{
+      transform: translateY(-6px);
+      border-color: rgba(177,0,0,.55);
+    }
+
+    .thumb{
+      position: relative;
+      height: clamp(240px, 36vw, 500px);
+      display:flex;
+      align-items:flex-end;
+      isolation:isolate;
+    }
+    .thumb::after{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        radial-gradient(900px 380px at 50% 35%, rgba(0,0,0,.16), transparent 60%),
+        linear-gradient(180deg, rgba(0,0,0,.06), rgba(0,0,0,.72));
+      pointer-events:none;
+      z-index: 1;
+    }
+
+    /* Project video preview fills thumb and shows play overlay */
+    .project-video{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      z-index:0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+
+    .play-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+      pointer-events: none;
+      transition: opacity .18s ease;
+      opacity: 1;
+    }
+    .play-btn-circle {
+      position: relative;
+      width: 74px;
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #fffbe6 60%, #ffe6f7 100%);
+      border-radius: 50%;
+      box-shadow: 0 4px 24px 0 rgba(0,0,0,0.18), 0 0 0 8px rgba(255,120,220,0.10);
+      animation: playPulse 1.2s infinite alternate;
+      border: 2.5px solid #fff6;
+    }
+    .play-btn-triangle {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-40%, -50%);
+      width: 0;
+      height: 0;
+      border-left: 22px solid #b10000;
+      border-top: 14px solid transparent;
+      border-bottom: 14px solid transparent;
+      filter: drop-shadow(0 2px 6px #b1000033);
+      z-index: 2;
+    }
+    @keyframes playPulse {
+      0% { transform: scale(1); box-shadow: 0 4px 24px 0 rgba(0,0,0,0.18), 0 0 0 8px rgba(255,120,220,0.10); }
+      100% { transform: scale(1.08); box-shadow: 0 8px 32px 0 rgba(0,0,0,0.22), 0 0 0 16px rgba(255,120,220,0.13); }
+    }
+
+    @keyframes playPulse {
+      0% { transform: scale(1); box-shadow: 0 4px 24px 0 rgba(0,0,0,0.18), 0 0 0 8px rgba(255,120,220,0.10); }
+      100% { transform: scale(1.08); box-shadow: 0 8px 32px 0 rgba(0,0,0,0.22), 0 0 0 16px rgba(255,120,220,0.13); }
+    }
+
+    /* Hide overlay when video is playing */
+    .project-video.playing + .play-overlay{ opacity:0; visibility:hidden; }
+
+    /* Placeholders with “game/animation” vibe */
+    .t1{
+      background:
+        radial-gradient(1200px 520px at 35% 10%, rgba(255,255,255,.12), transparent 55%),
+        linear-gradient(135deg, rgba(60,200,120,.22), rgba(0,0,0,.92));
+    }
+    .t2{
+      background:
+        radial-gradient(1200px 520px at 55% 10%, rgba(255,255,255,.12), transparent 55%),
+        linear-gradient(135deg, rgba(255,120,220,.18), rgba(0,0,0,.92));
+    }
+    .t3{
+      background:
+        radial-gradient(1200px 520px at 50% 10%, rgba(255,255,255,.12), transparent 55%),
+        linear-gradient(135deg, rgba(80,160,255,.18), rgba(0,0,0,.92));
+    }
+
+    /* Optional: subtle “grid” overlay for game feel */
+    .gridify{
+      background-image:
+        linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 46px 46px;
+      background-blend-mode: overlay;
+    }
+
+    .title-row{
+      position: relative;
+      z-index: 2;
+      width:100%;
+      padding: 18px 22px 22px;
+      display:flex;
+      flex-wrap:wrap;
+      align-items:end;
+      justify-content:space-between;
+      gap: 10px;
+    }
+
+    .item-title{
+      margin:0;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .10em;
+      font-size: clamp(1.6rem, 4vw, 3.8rem);
+      line-height: .95;
+      color: #fff;
+    }
+
+    .open{
+      width: 44px; height: 44px;
+      border-radius: 999px;
+      display:grid; place-items:center;
+      background: rgba(177,0,0,.12);
+      border: 1px solid rgba(177,0,0,.30);
+      color: rgba(243,243,243,.92);
+      font-weight: 700;
+      flex: 0 0 auto;
+    }
+
+    .info{
+      background: rgba(10,10,12,.72);
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding: 16px 22px 18px;
+      display:flex;
+      flex-wrap:wrap;
+      gap: 10px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .meta{
+      color: rgba(243,243,243,.62);
+      font-size:.92rem;
+    }
+    .tag{
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.03);
+      color: rgba(243,243,243,.80);
+      padding: .42rem .66rem;
+      border-radius: 999px;
+      font-size: .78rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    footer{
+      border-top: 1px solid var(--stroke);
+      padding: 34px 0;
+      color: rgba(243,243,243,.55);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg navbar-dark nav-blur sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-uppercase" href="#" style="letter-spacing:.12em;">Maite</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div id="nav" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="Index.html">Homepage</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container position-relative">
+      <div class="kicker">Portfolio • Animeren</div>
+      <h1 class="hero-title">Animeren</h1>
+      <p class="hero-sub">
+        Kleine games, animaties en interactieve experimenten. Clean UI, duidelijke controls, en een speelse vibe.
+      </p>
+
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        <span class="pill"><span class="dot"></span> 2D</span>
+        <span class="pill"><span class="dot"></span> Motion</span>
+        <span class="pill"><span class="dot"></span> Interaction</span>
+        <span class="pill"><span class="dot"></span> Game feel</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <div class="row g-4">
+
+        <!-- DOOLHOF -->
+        <div class="col-12">
+          <article class="item">
+            <div class="thumb t1 gridify">
+              <video class="project-video" preload="metadata" playsinline data-src="vid/maze.mp4">
+                <source src="vid/maze.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+              <div class="play-overlay" aria-hidden="true">
+                <span class="play-btn-circle">
+                  <span class="play-btn-triangle"></span>
+                </span>
+              </div>
+              <div class="title-row">
+                <h2 class="item-title">Doolhof</h2>
+                <a href="vid/maze.mp4" class="open text-decoration-none" title="Open" target="_blank" rel="noopener">↗</a>
+              </div>
+            </div>
+            <div class="info">
+              <div class="meta">Mini game • 2025 • Controls + level design</div>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="tag">Game</span>
+                <span class="tag">Maze</span>
+                <span class="tag">Logic</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- EMOJI -->
+        <div class="col-12">
+          <article class="item">
+            <div class="thumb t2">
+              <video class="project-video" preload="metadata" playsinline data-src="vid/MaiteBroekhuijsen_5DCM_emoij.mp4">
+                <source src="vid/MaiteBroekhuijsen_5DCM_emoij.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+              <div class="play-overlay" aria-hidden="true">
+                <span class="play-btn-circle">
+                  <span class="play-btn-triangle"></span>
+                </span>
+              </div>
+
+              <div class="title-row">
+                <h2 class="item-title">Emoji</h2>
+                <a href="vid/MaiteBroekhuijsen_5DCM_emoij.mp4" class="open text-decoration-none" title="Open" target="_blank" rel="noopener">↗</a>
+              </div>
+            </div>
+            <div class="info">
+              <div class="meta">Animation • 2024 • Timing + expressions</div>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="tag">2D</span>
+                <span class="tag">Timing</span>
+                <span class="tag">Character</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- PONG -->
+        <div class="col-12">
+          <article class="item">
+            <div class="thumb t3 gridify">
+              <video class="project-video" preload="metadata" playsinline data-src="vid/ponggame final.mp4">
+                <source src="vid/ponggame final.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+              <div class="play-overlay" aria-hidden="true">
+                <span class="play-btn-circle">
+                  <span class="play-btn-triangle"></span>
+                </span>
+              </div>
+
+              <div class="title-row">
+                <h2 class="item-title">Pong</h2>
+                <a href="vid/ponggame final.mp4" class="open text-decoration-none" title="Open" target="_blank" rel="noopener">↗</a>
+              </div>
+            </div>
+            <div class="info">
+              <div class="meta">Classic • 2023 • Collision + score UI</div>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="tag">Game</span>
+                <span class="tag">Physics</span>
+                <span class="tag">UI</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  
+
+  <footer>
+    <div class="container d-flex justify-content-between flex-wrap gap-2">
+      <div>© <span id="year"></span> Maite</div>
+      <div style="text-transform:uppercase; letter-spacing:.12em;">Animeren</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+  <script>
+    (function(){
+      const videos = document.querySelectorAll('.project-video');
+
+      videos.forEach(v=>{
+        v.pause();
+        v.controls = false; // hide native controls until playing
+
+        // Play/pause on single click anywhere in the thumb (but ignore clicks on links)
+        const thumb = v.closest('.thumb');
+        const handleClick = (e)=>{
+          if (e.target.closest && e.target.closest('a')) return; // don't intercept link clicks
+
+          if (v.paused){
+            v.play().then(()=>{
+              v.classList.add('playing');
+              v.controls = true; // show controls when playing
+            }).catch(()=>{
+              // silent fail if browser blocks play
+            });
+          } else {
+            v.pause();
+          }
+        };
+
+        if (thumb) thumb.addEventListener('click', handleClick);
+        // ensure direct video clicks also work
+        v.addEventListener('click', function(e){ e.stopPropagation(); handleClick(e); });
+
+        v.addEventListener('play', ()=>{ v.classList.add('playing'); v.controls = true; });
+        v.addEventListener('pause', ()=>{ v.classList.remove('playing'); v.controls = false; });
+      });
+
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+          const vid = entry.target;
+          if (!entry.isIntersecting && !vid.paused){
+            vid.pause();
+            vid.controls = false;
+            vid.classList.remove('playing');
+          }
+        });
+      }, { threshold: 0.25 });
+
+      videos.forEach(v=> io.observe(v));
+
+      // Pause all videos when navigating away
+      window.addEventListener('pagehide', ()=> videos.forEach(v=>{ v.pause(); v.controls = false; }));
+    })();
+  </script>
+</body>
+</html>
